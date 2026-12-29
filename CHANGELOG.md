@@ -4,6 +4,18 @@ All notable changes to this playbook will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.0](https://github.com/tansuasici/agentic-playbook-kit/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* record the version of a `--skills-only` install in `.agents/kits/playbook-kit/VERSION`. Run `init --upgrade` to add it to an existing install ([#19](https://github.com/tansuasici/agentic-playbook-kit/issues/19)) ([9d7e2af](https://github.com/tansuasici/agentic-playbook-kit/commit/9d7e2af))
+
+
+### Documentation
+
+* speak to any AI agent, not only Claude Code, in the README, the package descriptions and the commit and pull request examples ([#18](https://github.com/tansuasici/agentic-playbook-kit/issues/18)) ([1006b09](https://github.com/tansuasici/agentic-playbook-kit/commit/1006b09))
+
 ## [1.3.0](https://github.com/tansuasici/agentic-playbook-kit/compare/v1.2.0...v1.3.0) (2026-12-29)
 
 The first version on npm. The `npx` command in the 1.2.0 notes never worked, because 1.2.0 wasn't published there.
