@@ -6,7 +6,7 @@
     "url": "https://github.com/tansuasici"
   },
   "metadata": {
-    "description": "Engineering playbook for Claude Code: branching, commits, PRs, conventions, architecture guides, templates and checklists.",
+    "description": "Your team's engineering rules as files an AI coding agent reads before it starts work: branching, commits, PRs, conventions, architecture and checklists.",
     "version": "1.3.0"
   },
   "plugins": [
