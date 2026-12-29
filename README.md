@@ -1,21 +1,21 @@
 <p align="center">
-  <img src="https://claudeplaybookkit.tansuasici.com/assets/logo.png" alt="Claude Playbook Kit" width="160">
+  <img src="https://agenticplaybookkit.tansuasici.com/assets/logo.png" alt="Agentic Playbook Kit" width="160">
 </p>
 
-<h1 align="center">Claude Playbook Kit</h1>
+<h1 align="center">Agentic Playbook Kit</h1>
 
 <p align="center">A drop-in engineering playbook that makes Claude Code follow your team's standards instead of improvising them — branching, commits, PRs, conventions, architecture guides, templates, and checklists.</p>
 
 <p align="center">
-  <b><a href="https://claudeplaybookkit.tansuasici.com">Documentation</a></b> ·
-  <a href="https://github.com/tansuasici/claude-playbook-kit/releases">Releases</a>
+  <b><a href="https://agenticplaybookkit.tansuasici.com">Documentation</a></b> ·
+  <a href="https://github.com/tansuasici/agentic-playbook-kit/releases">Releases</a>
 </p>
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/tansuasici/claude-playbook-kit/blob/main/LICENSE)
-[![Markdown Lint](https://github.com/tansuasici/claude-playbook-kit/actions/workflows/lint.yml/badge.svg)](https://github.com/tansuasici/claude-playbook-kit/actions/workflows/lint.yml)
-[![Version](https://img.shields.io/github/v/release/tansuasici/claude-playbook-kit?color=green&label=version)](https://github.com/tansuasici/claude-playbook-kit/releases/latest)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/tansuasici/agentic-playbook-kit/blob/main/LICENSE)
+[![Markdown Lint](https://github.com/tansuasici/agentic-playbook-kit/actions/workflows/lint.yml/badge.svg)](https://github.com/tansuasici/agentic-playbook-kit/actions/workflows/lint.yml)
+[![Version](https://img.shields.io/github/v/release/tansuasici/agentic-playbook-kit?color=green&label=version)](https://github.com/tansuasici/agentic-playbook-kit/releases/latest)
 
-Part of the Claude kit family ([Code](https://github.com/tansuasici/claude-code-kit), [Research](https://github.com/tansuasici/claude-research-kit), [Design](https://github.com/tansuasici/claude-design-kit), [Marketing](https://github.com/tansuasici/claude-marketing-kit), [Video](https://github.com/tansuasici/claude-video-kit)). Claude Playbook Kit writes down how software gets built — from branching strategy to code conventions — so Claude Code and your teammates follow the same rules.
+Part of the Agentic kit family ([Code](https://github.com/tansuasici/agentic-code-kit), [Research](https://github.com/tansuasici/agentic-research-kit), [Design](https://github.com/tansuasici/agentic-design-kit), [Marketing](https://github.com/tansuasici/agentic-marketing-kit), [Video](https://github.com/tansuasici/agentic-video-kit)). Agentic Playbook Kit writes down how software gets built — from branching strategy to code conventions — so Claude Code and your teammates follow the same rules.
 
 **Purpose**: Every new project reads this repo first and follows these standards. No reinventing the wheel.
 
@@ -34,7 +34,7 @@ Part of the Claude kit family ([Code](https://github.com/tansuasici/claude-code-
 From your project folder:
 
 ```bash
-npx @tansuasici/claude-playbook-kit init
+npx @tansuasici/agentic-playbook-kit init
 ```
 
 This adds three things and touches nothing else:
@@ -48,8 +48,8 @@ Your `CLAUDE.md` is never changed, and files you already have are kept. Edit the
 ### From a clone
 
 ```bash
-git clone https://github.com/tansuasici/claude-playbook-kit ~/claude-playbook-kit
-bash ~/claude-playbook-kit/install.sh "$PWD"
+git clone https://github.com/tansuasici/agentic-playbook-kit ~/agentic-playbook-kit
+bash ~/agentic-playbook-kit/install.sh "$PWD"
 ```
 
 ### As a Claude Code plugin
@@ -79,7 +79,7 @@ Run one yourself with `/playbook-process`, or `/playbook-kit:playbook-process` f
 For agents that read `.agents/skills/` instead of `.claude/`:
 
 ```bash
-npx @tansuasici/claude-playbook-kit init --skills-only
+npx @tansuasici/agentic-playbook-kit init --skills-only
 ```
 
 This writes `playbook/` and `.agents/skills/playbook-*/`, and nothing else: not `.claude/`, `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. The skills are the same four, with every path under `playbook/`. If a skill folder of the same name already exists and isn't this kit's, the installer leaves it alone and warns you.
@@ -100,7 +100,7 @@ This writes `playbook/` and `.agents/skills/playbook-*/`, and nothing else: not 
 
 Requirements: bash (Node 18+ for npx).
 
-### Next to another Claude kit
+### Next to another Agentic kit
 
 The other kits in the family each own `CLAUDE.md` and a set of hooks, so only one of them fits in a folder. This kit uses neither, so it installs next to any of them.
 
@@ -112,14 +112,14 @@ After an install there is nothing to set up. To follow the playbook without inst
 
 ```markdown
 ## Development Process
-Follow the playbook at https://github.com/tansuasici/claude-playbook-kit
+Follow the playbook at https://github.com/tansuasici/agentic-playbook-kit
 Before starting a task, read the files under process/ and conventions/ that match it, not all of them.
 Apply templates/ when creating issues and PRs.
 ```
 
 Or at the start of a session:
 
-> "Read the claude-playbook-kit repo first, then work on this project."
+> "Read the agentic-playbook-kit repo first, then work on this project."
 
 ### For Yourself
 
@@ -130,7 +130,7 @@ Bookmark this repo. Before starting a new project, run through `checklists/new-p
 ## Structure
 
 ```text
-claude-playbook-kit/
+agentic-playbook-kit/
   process/                     How work flows
     branching.md               Branch strategy and naming
     commits.md                 Conventional Commits rules
@@ -201,7 +201,7 @@ claude-playbook-kit/
 | Onboard to a project | [checklists/onboarding.md](checklists/onboarding.md) |
 | Create a feature branch | [process/branching.md](process/branching.md) |
 | Write a commit message | [process/commits.md](process/commits.md) |
-| Open an issue | [process/issues.md](process/issues.md) + [templates/](https://github.com/tansuasici/claude-playbook-kit/tree/main/templates) |
+| Open an issue | [process/issues.md](process/issues.md) + [templates/](https://github.com/tansuasici/agentic-playbook-kit/tree/main/templates) |
 | Open a PR | [process/pull-requests.md](process/pull-requests.md) |
 | Review code | [process/code-review.md](process/code-review.md) |
 | Set up CI/CD | [process/ci-cd.md](process/ci-cd.md) |
@@ -244,4 +244,4 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines
 
 ## License
 
-This project is licensed under the [MIT License](https://github.com/tansuasici/claude-playbook-kit/blob/main/LICENSE).
+This project is licensed under the [MIT License](https://github.com/tansuasici/agentic-playbook-kit/blob/main/LICENSE).

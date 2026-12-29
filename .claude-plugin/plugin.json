@@ -7,8 +7,8 @@
     "name": "tansuasici",
     "url": "https://github.com/tansuasici"
   },
-  "repository": "https://github.com/tansuasici/claude-playbook-kit",
-  "homepage": "https://claudeplaybookkit.tansuasici.com",
+  "repository": "https://github.com/tansuasici/agentic-playbook-kit",
+  "homepage": "https://agenticplaybookkit.tansuasici.com",
   "license": "MIT",
   "skills": [
     "./.claude/skills/"

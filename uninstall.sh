@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# uninstall.sh — remove Claude Playbook Kit from a project
+# uninstall.sh — remove Agentic Playbook Kit from a project
 #
 #   bash uninstall.sh [TARGET_DIR] [flags]
 #
@@ -60,7 +60,7 @@ if [ "$SKILLS_ONLY" = "1" ]; then
 fi
 
 echo ""
-echo "Claude Playbook Kit uninstall → $TARGET"
+echo "Agentic Playbook Kit uninstall → $TARGET"
 [ "$DRYRUN" = "1" ] && echo "  (dry run)"
 echo ""
 to_remove=()

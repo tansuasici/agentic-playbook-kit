@@ -164,6 +164,20 @@ L="$TMP/link"; mkdir -p "$L/.claude/skills" "$L/.agents"; ln -s ../.claude/skill
 check "skills-only: refuses when .agents/skills links into .claude/" not bash "$KIT/install.sh" "$L" --skills-only
 check "skills-only: and writes nothing" not test -e "$L/playbook"
 
+# Upgrading from the last release under the old name (Claude Playbook Kit)
+if git -C "$KIT" rev-parse -q --verify "refs/tags/v1.2.0" >/dev/null; then
+  OLD="$TMP/v1.2.0"; mkdir "$OLD"; git -C "$KIT" archive v1.2.0 | tar -x -C "$OLD"
+  R="$TMP/renamed"; mkdir "$R"; echo mine > "$R/CLAUDE.md"; orig="$(tree "$R")"
+  bash "$OLD/install.sh" "$R" >/dev/null; bash "$OLD/install.sh" "$R" --skills-only >/dev/null
+  run install.sh "$R" --upgrade
+  check "from v1.2.0: --upgrade brings in the new docs" cmp "$KIT/templates/claude-md-starter.md" "$R/playbook/templates/claude-md-starter.md"
+  check "from v1.2.0: no old name is left" not grep -rqiE "claude.?playbook.?kit" "$R"
+  run uninstall.sh "$R" --force
+  check "from v1.2.0: uninstall restores the project exactly" same "$orig" "$(tree "$R")"
+else
+  echo "skip from v1.2.0: the tag isn't in this checkout"
+fi
+
 # Refusals and safety
 check "refuses to install into itself" not bash "$KIT/install.sh" "$KIT"
 F="$TMP/file"; mkdir "$F"; echo x > "$F/playbook"

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 //
-// claude-playbook-kit — npx entry point (cpk)
+// agentic-playbook-kit — npx entry point (cpk)
 //
 // Thin Node shim over install.sh, so the kit installs the same way whether
 // invoked via npx or a git clone.
 //
-//   npx @tansuasici/claude-playbook-kit init [--skills-only|--upgrade|--gitignore|--dry-run|--force]
-//   npx @tansuasici/claude-playbook-kit skills
-//   npx @tansuasici/claude-playbook-kit --version
+//   npx @tansuasici/agentic-playbook-kit init [--skills-only|--upgrade|--gitignore|--dry-run|--force]
+//   npx @tansuasici/agentic-playbook-kit skills
+//   npx @tansuasici/agentic-playbook-kit --version
 //
 'use strict';
 
@@ -85,7 +85,7 @@ switch (cmd) {
   case '--help':
   case '-h':
   default:
-    console.log(`claude-playbook-kit ${version()}
+    console.log(`agentic-playbook-kit ${version()}
 
 Usage:
   cpk init [--upgrade|--gitignore|--dry-run|--force]   Install the kit into the current dir
@@ -95,6 +95,6 @@ Usage:
   cpk skills                                            List available /skills
   cpk --version                                         Print version
 
-Docs: https://claudeplaybookkit.tansuasici.com`);
+Docs: https://agenticplaybookkit.tansuasici.com`);
     process.exit(cmd && !['--help', '-h'].includes(cmd) ? 2 : 0);
 }

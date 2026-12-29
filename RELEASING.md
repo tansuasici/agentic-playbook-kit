@@ -9,7 +9,7 @@ The version lives in these places, and they must match (`scripts/check-plugin.sh
 - `.release-please-manifest.json`
 - The newest heading in `CHANGELOG.md`
 
-The website reads `VERSION` at build time, so the version badge on claudeplaybookkit.tansuasici.com only changes after the site is rebuilt.
+The website reads `VERSION` at build time, so the version badge on agenticplaybookkit.tansuasici.com only changes after the site is rebuilt.
 
 ## Checks before every push
 
@@ -71,7 +71,7 @@ npm whoami
 npm publish --access public
 ```
 
-npm asks for approval in the browser. Check the result with `npm view @tansuasici/claude-playbook-kit version`.
+npm asks for approval in the browser. Check the result with `npm view @tansuasici/agentic-playbook-kit version`.
 
 ## After a release
 
