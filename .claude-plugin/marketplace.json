@@ -7,14 +7,14 @@
   },
   "metadata": {
     "description": "Engineering playbook for Claude Code: branching, commits, PRs, conventions, architecture guides, templates and checklists.",
-    "version": "1.2.0"
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "playbook-kit",
       "source": "./",
       "description": "Four skills that load the right playbook doc for the task: process, conventions, architecture and checklists. No hooks and no agents.",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "author": {
         "name": "tansuasici",
         "url": "https://github.com/tansuasici"

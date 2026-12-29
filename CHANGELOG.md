@@ -4,6 +4,15 @@ All notable changes to this playbook will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.0](https://github.com/tansuasici/agentic-playbook-kit/compare/v1.2.0...v1.3.0) (2026-12-29)
+
+The first version on npm. The `npx` command in the 1.2.0 notes never worked, because 1.2.0 wasn't published there.
+
+
+### Features
+
+* rename the kit from Claude Playbook Kit to Agentic Playbook Kit. The npm package is `@tansuasici/agentic-playbook-kit`; the short command `cpk` and the plugin name `playbook-kit` stay the same ([#15](https://github.com/tansuasici/agentic-playbook-kit/issues/15)) ([6dae41b](https://github.com/tansuasici/agentic-playbook-kit/commit/6dae41b))
+
 ## [1.2.0](https://github.com/tansuasici/claude-playbook-kit/compare/v1.1.1...v1.2.0) (2026-12-29)
 
 The project is now called Claude Playbook Kit; it was dev-playbook ([#9](https://github.com/tansuasici/claude-playbook-kit/issues/9)) ([a14f5b3](https://github.com/tansuasici/claude-playbook-kit/commit/a14f5b30d52ac17ad0f71dcdff0178c11d51bb08)).
