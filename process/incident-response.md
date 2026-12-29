@@ -35,15 +35,41 @@ Options (in order of preference):
 3. **Hotfix**: If the fix is obvious and small (< 10 lines)
 4. **Scale**: If it's a capacity issue, add resources
 
+#### Roll back the deploy
+
+Pulling the old image isn't enough: `docker compose up` starts the tag the compose file names. Take that tag from `.env`, so a rollback is a change to one value:
+
+```yaml
+# docker-compose.yml
+services:
+  api:
+    image: ghcr.io/org/api:${API_TAG:?set API_TAG in .env}
+```
+
 ```bash
-# Rollback to previous deployment
-docker pull ghcr.io/org/api:previous-tag
+# On the server: set the last good version, then restart
+sed -i.bak 's/^API_TAG=.*/API_TAG=v1.1.0/' .env
+docker compose pull api
 docker compose up -d api
 
-# Or revert the last merge
-git revert <merge-commit-hash>
+# Check which version is running
+docker compose ps api
+```
+
+#### Or revert the change
+
+```bash
+git checkout main && git pull
+git checkout -b hotfix/revert-<slug>
+
+git revert <commit>        # a squash merge (the default): one ordinary commit
+git revert -m 1 <commit>   # a real merge commit, with two parents
 # Open PR, get CI green, merge, deploy
 ```
+
+`git show --no-patch --format=%P <commit>` prints the parents: one hash means a squash merge, two mean a merge commit.
+
+An AI agent asks before it rolls back, merges or deploys, even during an incident. See [What an AI agent asks first](pull-requests.md#what-an-ai-agent-asks-first).
 
 ### Step 4: Fix Root Cause
 
