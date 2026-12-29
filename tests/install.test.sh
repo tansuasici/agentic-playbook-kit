@@ -81,6 +81,69 @@ run uninstall.sh "$U" --force --keep-project
 check "--keep-project keeps playbook/" test -f "$U/playbook/process/commits.md"
 check "--keep-project removes the skills and rule" not test -e "$U/.claude"
 
+# --skills-only
+O="$TMP/agents-empty"; mkdir "$O"
+run install.sh "$O" --skills-only --dry-run
+check "skills-only: dry run writes nothing" same "$(ls -A "$O")" ""
+run install.sh "$O" --skills-only
+check "skills-only: writes only playbook/ and .agents/" same "$(ls -A "$O")" "$(printf '.agents\nplaybook')"
+check "skills-only: every skill is there" same "$(ls "$O/.agents/skills")" "$(ls "$KIT/.claude/skills")"
+check "skills-only: no plugin or .claude path in the skills" not grep -rqE 'CLAUDE_PLUGIN_ROOT|\.claude/' "$O/.agents"
+check "skills-only: the project's own rules file wins" grep -q 'AGENTS.md, CLAUDE.md' "$O/.agents/skills/playbook-process/SKILL.md"
+paths_exist() { # every playbook path in the skills exists, and there are no others
+  local p n=0
+  # shellcheck disable=SC2016  # literal backticks
+  while IFS= read -r p; do n=$((n + 1)); [ -f "$1/$p" ] || return 1
+  done < <(grep -rhoE '`[a-z/-]+\.md`' "$1/.agents" | tr -d '`')
+  [ "$n" -gt 30 ]
+}
+check "skills-only: every path in the skills exists" paths_exist "$O"
+before="$(tree "$O")"
+run install.sh "$O" --skills-only
+check "skills-only: a re-run changes nothing" same "$before" "$(tree "$O")"
+run install.sh "$O" --upgrade
+check "skills-only: --upgrade alone doesn't add .claude/" same "$before" "$(tree "$O")"
+run uninstall.sh "$O" --force
+check "skills-only: uninstall leaves nothing behind" same "$(ls -A "$O")" ""
+
+G="$TMP/agents-own"; mkdir -p "$G/.claude" "$G/.agents/skills/theirs" "$G/.agents/skills/playbook-process"
+for f in AGENTS.md CLAUDE.md GEMINI.md .claude/settings.json .agents/skills/theirs/SKILL.md .agents/skills/playbook-process/notes.txt; do
+  echo "mine: $f" > "$G/$f"
+done
+orig="$(tree "$G")"
+own() { tree "$G" | grep -vE ' \./playbook/| \./\.agents/skills/playbook-(architecture|checklists|conventions)/'; }
+run install.sh "$G" --skills-only
+check "skills-only: warns about a name clash" grep -q 'WARNING: name clash.*playbook-process' "$TMP/out"
+check "skills-only: AGENTS.md and the rest are untouched" same "$orig" "$(own)"
+check "skills-only: the other skills are installed" test -f "$G/.agents/skills/playbook-checklists/SKILL.md"
+run install.sh "$G" --skills-only --force
+check "skills-only: --force leaves a clashing folder alone" same "$orig" "$(own)"
+run uninstall.sh "$G" --force
+check "skills-only: uninstall restores the project exactly" same "$orig" "$(tree "$G")"
+
+V="$TMP/agents-up"; mkdir "$V"
+bash "$KIT/install.sh" "$V" --skills-only >/dev/null
+(cd "$K" && cp "$KIT/install.sh" . && printf '\nold line\n' >> .claude/skills/playbook-process/SKILL.md && printf '\nold line\n' >> .claude/skills/playbook-checklists/SKILL.md)
+W="$TMP/agents-old"; mkdir "$W"
+bash "$K/install.sh" "$W" --skills-only >/dev/null
+echo "team edit" >> "$W/.agents/skills/playbook-checklists/SKILL.md"
+run install.sh "$W" --skills-only --upgrade
+check "skills-only: --upgrade updates unedited skills" cmp "$V/.agents/skills/playbook-process/SKILL.md" "$W/.agents/skills/playbook-process/SKILL.md"
+check "skills-only: --upgrade keeps edited skills" grep -qx "team edit" "$W/.agents/skills/playbook-checklists/SKILL.md"
+
+B="$TMP/both"; mkdir "$B"
+run install.sh "$B"; claude_before="$(tree "$B/.claude")"
+run install.sh "$B" --skills-only
+check "both: --skills-only leaves an existing .claude/ alone" same "$claude_before" "$(tree "$B/.claude")"
+before="$(tree "$B")"
+run install.sh "$B" --upgrade
+check "both: --upgrade covers both sets" same "$before" "$(tree "$B")"
+run uninstall.sh "$B" --force
+check "both: uninstall removes both sets" same "$(ls -A "$B")" ""
+L="$TMP/link"; mkdir -p "$L/.claude/skills" "$L/.agents"; ln -s ../.claude/skills "$L/.agents/skills"
+check "skills-only: refuses when .agents/skills links into .claude/" not bash "$KIT/install.sh" "$L" --skills-only
+check "skills-only: and writes nothing" not test -e "$L/playbook"
+
 # Refusals and safety
 check "refuses to install into itself" not bash "$KIT/install.sh" "$KIT"
 F="$TMP/file"; mkdir "$F"; echo x > "$F/playbook"

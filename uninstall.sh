@@ -50,7 +50,7 @@ while read -r crc size rel; do
   case "$rel" in
     *..*) continue ;;
     playbook/*) [ "$KEEP_PROJECT" = "0" ] || continue ;;
-    .claude/skills/playbook-*|.claude/rules/playbook.md) ;;
+    .claude/skills/playbook-*|.agents/skills/playbook-*|.claude/rules/playbook.md) ;;
     *) continue ;;
   esac
   [ -f "$TARGET/$rel" ] || continue
@@ -71,7 +71,8 @@ for rel in ${to_remove[@]+"${to_remove[@]}"}; do rm -f "${TARGET:?}/${rel:?}"; d
 rm -f "${TARGET:?}/playbook/.kit-manifest"
 # Drop the folders the kit created, but only once they are empty.
 for d in "$TARGET"/playbook/* "$TARGET/playbook" "$TARGET"/.claude/skills/playbook-* \
-  "$TARGET/.claude/skills" "$TARGET/.claude/rules" "$TARGET/.claude"; do
+  "$TARGET/.claude/skills" "$TARGET/.claude/rules" "$TARGET/.claude" \
+  "$TARGET"/.agents/skills/playbook-* "$TARGET/.agents/skills" "$TARGET/.agents"; do
   if [ -d "$d" ]; then rmdir "$d" 2>/dev/null || true; fi
 done
 echo ""

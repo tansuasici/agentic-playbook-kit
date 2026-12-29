@@ -8,4 +8,4 @@ This project follows the engineering playbook in `playbook/`. Before you start o
 - `playbook/templates/`: issue, PR and CLAUDE.md templates
 - `playbook/checklists/`: new project, onboarding, pre-merge, release, security audit
 
-The `playbook-*` skills list each file and when to read it. Where the project's own CLAUDE.md or docs say something different, they win.
+The `playbook-*` skills list each file and when to read it. Where the project's own AGENTS.md, CLAUDE.md or docs say something different, they win.

@@ -5,7 +5,7 @@
 // Thin Node shim over install.sh, so the kit installs the same way whether
 // invoked via npx or a git clone.
 //
-//   npx @tansuasici/claude-playbook-kit init [--upgrade|--gitignore|--dry-run|--force]
+//   npx @tansuasici/claude-playbook-kit init [--skills-only|--upgrade|--gitignore|--dry-run|--force]
 //   npx @tansuasici/claude-playbook-kit skills
 //   npx @tansuasici/claude-playbook-kit --version
 //
@@ -39,10 +39,11 @@ function run(script, scriptArgs) {
 function listSkills() {
   const candidates = [
     path.join(process.cwd(), '.claude', 'skills'),
+    path.join(process.cwd(), '.agents', 'skills'),
     path.join(PKG_ROOT, '.claude', 'skills'),
   ];
   const base = candidates.find((d) => {
-    try { return fs.statSync(d).isDirectory(); } catch { return false; }
+    try { return fs.readdirSync(d).some((n) => n.startsWith('playbook-')); } catch { return false; }
   });
   if (!base) {
     console.log('No .claude/skills/ found (run `cpk init` first).');
@@ -88,6 +89,7 @@ switch (cmd) {
 
 Usage:
   cpk init [--upgrade|--gitignore|--dry-run|--force]   Install the kit into the current dir
+  cpk init --skills-only [flags]                       Only playbook/ and .agents/skills/, nothing in .claude/
   cpk uninstall [--dry-run|--keep-project]              Remove the kit's files from the current dir
   cpk skills                                            List available /skills
   cpk --version                                         Print version

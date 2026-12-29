@@ -23,4 +23,4 @@ Read the playbook file that covers how this piece of work should flow, then foll
 
 Use `playbook/` in the project when it exists: it is the team's own copy and may be edited. Otherwise read the same path under `${CLAUDE_PLUGIN_ROOT}/`.
 
-Read only the rows that match the task. Where the project's CLAUDE.md or docs say something different, they win.
+Read only the rows that match the task. Where the project's AGENTS.md, CLAUDE.md or docs say something different, they win.

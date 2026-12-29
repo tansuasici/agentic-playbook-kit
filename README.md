@@ -74,11 +74,22 @@ The plugin brings the four skills and the docs they read, and adds nothing to yo
 
 Run one yourself with `/playbook-process`, or `/playbook-kit:playbook-process` from the plugin.
 
+### Other agents
+
+For agents that read `.agents/skills/` instead of `.claude/`:
+
+```bash
+npx @tansuasici/claude-playbook-kit init --skills-only
+```
+
+This writes `playbook/` and `.agents/skills/playbook-*/`, and nothing else: not `.claude/`, `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. The skills are the same four, with every path under `playbook/`. If a skill folder of the same name already exists and isn't this kit's, the installer leaves it alone and warns you.
+
 ### Options
 
 | Command | Description |
 |---------|-------------|
-| `init --upgrade` | Update the files you haven't edited |
+| `init --skills-only` | Install `playbook/` and `.agents/skills/` only; works with the flags below |
+| `init --upgrade` | Update the files you haven't edited, in whichever set you installed |
 | `init --force` | Replace every kit file, including ones you edited |
 | `init --gitignore` | Keep the kit out of your repo |
 | `init --dry-run` | Print what would happen; change nothing |
@@ -101,7 +112,7 @@ After an install there is nothing to set up. To follow the playbook without inst
 ```markdown
 ## Development Process
 Follow the playbook at https://github.com/tansuasici/claude-playbook-kit
-Read all files under process/ and conventions/ before starting work.
+Before starting a task, read the files under process/ and conventions/ that match it, not all of them.
 Apply templates/ when creating issues and PRs.
 ```
 
