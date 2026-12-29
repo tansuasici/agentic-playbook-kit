@@ -31,7 +31,7 @@ Part of the Agentic kit family ([Code](https://github.com/tansuasici/agentic-cod
 
 ## Install
 
-Built for Claude Code. The skills also work in other agents with [`--skills-only`](#other-agents).
+The default install is for Claude Code. For other agents, add [`--skills-only`](#other-agents).
 
 From your project folder:
 
@@ -42,8 +42,8 @@ npx @tansuasici/agentic-playbook-kit init
 This adds three things and touches nothing else:
 
 - `playbook/`: the docs in this repo (process, conventions, architecture, templates, checklists)
-- `.claude/skills/playbook-*/`: four skills that tell Claude which doc to read for the task
-- `.claude/rules/playbook.md`: a short pointer Claude Code loads every session
+- `.claude/skills/playbook-*/`: four skills that tell your agent which doc to read for the task
+- `.claude/rules/playbook.md`: a short pointer to the playbook, loaded every session
 
 Your `CLAUDE.md` is never changed, and files you already have are kept. Edit the files in `playbook/` to match your team: upgrades and uninstall leave edited files alone.
 
@@ -63,7 +63,7 @@ Inside Claude Code:
 /plugin install playbook-kit@tansuasici
 ```
 
-The plugin brings the four skills and the docs they read, and adds nothing to your repo. Claude loads a skill when the task matches it. To have the pointer in every session, or your own edited copy of the docs, use npx or the clone. If a project has a `playbook/` folder, the plugin's skills read that copy first.
+The plugin brings the four skills and the docs they read, and adds nothing to your repo. Your agent loads a skill when the task matches it. To have the pointer in every session, or your own edited copy of the docs, use npx or the clone. If a project has a `playbook/` folder, the plugin's skills read that copy first.
 
 ### Skills
 

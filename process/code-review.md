@@ -107,7 +107,7 @@ approach avoids loading the entire entity — nice.
 
 ## AI-Assisted Review
 
-When using AI (Claude Code) as a reviewer:
+When an AI agent reviews the code:
 
 - AI reviews catch: style issues, missing error handling, security patterns, convention violations
 - AI reviews miss: business logic correctness, UX implications, performance in context

@@ -34,7 +34,7 @@ Copy this into `.github/PULL_REQUEST_TEMPLATE.md` in each repo, or use it manual
 - Closes #<!-- issue number -->
 
 ---
-Generated with [Claude Code](https://claude.com/claude-code)
+Generated with <!-- your AI agent; delete this line if you didn't use one -->
 ```
 
 ---
@@ -81,7 +81,7 @@ gh pr create \
 - Closes #42
 
 ---
-Generated with [Claude Code](https://claude.com/claude-code)
+Generated with an AI agent
 EOF
 )"
 ```

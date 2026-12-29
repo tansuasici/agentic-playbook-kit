@@ -62,7 +62,7 @@ When working with AI assistants:
 ```text
 feat: implement course analytics dashboard
 
-Co-Authored-By: Claude <noreply@anthropic.com>
+Co-Authored-By: Agent Name <agent@example.com>
 ```
 
 ## What NOT to Do
