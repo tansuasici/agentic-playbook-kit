@@ -14,7 +14,7 @@ Copy this to the root of a new project and customize.
 ## Development Process
 
 Follow the playbook at https://github.com/tansuasici/claude-playbook-kit
-Read all files under `process/` and `conventions/` before starting work.
+Before starting a task, read the files under `process/` and `conventions/` that match it, not all of them.
 
 ---
 
@@ -87,7 +87,7 @@ Follow `conventions/` in the claude-playbook-kit. Project-specific overrides:
 
 ## Task Management
 
-<!-- GitHub Projects board URL -->
+<!-- Task tracker and its URL (GitHub Projects, Linear, Jira, a file in the repo...) -->
 <!-- Kanban workflow: To Do → In Progress → Testing → Done -->
 
 ---
