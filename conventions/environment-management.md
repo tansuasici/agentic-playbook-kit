@@ -94,15 +94,15 @@ export const env = envSchema.parse(process.env);
 
 ```python
 # Python — Use pydantic-settings
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
+    # extra="ignore": .env also holds variables this class doesn't declare
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
     database_url: str
     jwt_secret: str
     log_level: str = "INFO"
-
-    class Config:
-        env_file = ".env"
 
 settings = Settings()
 ```
