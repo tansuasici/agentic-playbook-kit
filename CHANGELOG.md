@@ -4,6 +4,27 @@ All notable changes to this playbook will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.0](https://github.com/tansuasici/claude-playbook-kit/compare/v1.1.1...v1.2.0) (2026-12-29)
+
+The project is now called Claude Playbook Kit; it was dev-playbook ([#9](https://github.com/tansuasici/claude-playbook-kit/issues/9)) ([a14f5b3](https://github.com/tansuasici/claude-playbook-kit/commit/a14f5b30d52ac17ad0f71dcdff0178c11d51bb08)).
+
+
+### Features
+
+* install with `npx @tansuasici/claude-playbook-kit init` or as the `playbook-kit` plugin ([#12](https://github.com/tansuasici/claude-playbook-kit/issues/12)) ([25f95e4](https://github.com/tansuasici/claude-playbook-kit/commit/25f95e4c1a9ca71e4e3207f241e4dc03fa1d2333))
+* add `--skills-only` for agents that read `.agents/skills/` ([#12](https://github.com/tansuasici/claude-playbook-kit/issues/12)) ([25f95e4](https://github.com/tansuasici/claude-playbook-kit/commit/25f95e4c1a9ca71e4e3207f241e4dc03fa1d2333))
+* read only the docs that match the task, and use the project's own task tracker first ([#12](https://github.com/tansuasici/claude-playbook-kit/issues/12)) ([25f95e4](https://github.com/tansuasici/claude-playbook-kit/commit/25f95e4c1a9ca71e4e3207f241e4dc03fa1d2333))
+
+
+### Bug Fixes
+
+* **multi-tenancy:** add a real row-level security policy, check the tenant against the user's memberships, and put the tenant in cache keys ([#13](https://github.com/tansuasici/claude-playbook-kit/issues/13)) ([8fec86c](https://github.com/tansuasici/claude-playbook-kit/commit/8fec86c8f11558f463ac9ef0d6d7843b2c88ec4f))
+* **incident response:** make the rollback steps start the previous version ([#13](https://github.com/tansuasici/claude-playbook-kit/issues/13)) ([8fec86c](https://github.com/tansuasici/claude-playbook-kit/commit/8fec86c8f11558f463ac9ef0d6d7843b2c88ec4f))
+* **git rules:** squash every PR, allow no direct pushes to `main`, and write PR titles like commit messages ([#13](https://github.com/tansuasici/claude-playbook-kit/issues/13)) ([8fec86c](https://github.com/tansuasici/claude-playbook-kit/commit/8fec86c8f11558f463ac9ef0d6d7843b2c88ec4f))
+* **AI agents:** list what an agent asks about before it acts ([#13](https://github.com/tansuasici/claude-playbook-kit/issues/13)) ([8fec86c](https://github.com/tansuasici/claude-playbook-kit/commit/8fec86c8f11558f463ac9ef0d6d7843b2c88ec4f))
+* **samples:** fix the .NET middleware, Dockerfile and `.dockerignore`, and the .NET, TypeScript and Python settings ([#13](https://github.com/tansuasici/claude-playbook-kit/issues/13)) ([8fec86c](https://github.com/tansuasici/claude-playbook-kit/commit/8fec86c8f11558f463ac9ef0d6d7843b2c88ec4f))
+* **labels:** drop the unsupported `github-label-sync` ([#13](https://github.com/tansuasici/claude-playbook-kit/issues/13)) ([8fec86c](https://github.com/tansuasici/claude-playbook-kit/commit/8fec86c8f11558f463ac9ef0d6d7843b2c88ec4f))
+
 ## [1.1.1](https://github.com/tansuasici/dev-playbook/compare/v1.1.0...v1.1.1) (2026-04-07)
 
 
