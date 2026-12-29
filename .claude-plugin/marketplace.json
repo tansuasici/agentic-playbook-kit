@@ -1,0 +1,33 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-playbook-kit",
+  "owner": {
+    "name": "tansuasici",
+    "url": "https://github.com/tansuasici"
+  },
+  "metadata": {
+    "description": "Engineering playbook for Claude Code: branching, commits, PRs, conventions, architecture guides, templates and checklists.",
+    "version": "1.1.1"
+  },
+  "plugins": [
+    {
+      "name": "playbook-kit",
+      "source": "./",
+      "description": "Four skills that load the right playbook doc for the task: process, conventions, architecture and checklists. No hooks and no agents.",
+      "version": "1.1.1",
+      "author": {
+        "name": "tansuasici",
+        "url": "https://github.com/tansuasici"
+      },
+      "keywords": [
+        "playbook",
+        "conventions",
+        "code-review",
+        "checklists"
+      ],
+      "category": "workflow",
+      "homepage": "https://claudeplaybookkit.tansuasici.com",
+      "license": "MIT"
+    }
+  ]
+}

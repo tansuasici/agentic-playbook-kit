@@ -1,8 +1,10 @@
 # Board Workflow
 
-## Tool: GitHub Projects (Kanban)
+## Tool
 
-Every project has a GitHub Projects board with a standard Kanban layout.
+Use the task tracker the project already has (GitHub Projects, Linear, Jira, a file in the repo). Its own columns and rules win over this file; map the columns below to the closest ones it has.
+
+If the project hasn't chosen one, use GitHub Projects with the Kanban layout below.
 
 ## Columns
 
@@ -55,6 +57,8 @@ When a project spans multiple repos (e.g., API + WebApp):
 - Sync status manually — if API is done but WebApp isn't, the API issue can be Done while the WebApp issue stays In Progress
 
 ## GitHub CLI Quick Reference
+
+Only for projects on GitHub Projects:
 
 ```bash
 # List project items

@@ -1,0 +1,48 @@
+{
+  "name": "@tansuasici/claude-playbook-kit",
+  "version": "1.1.1",
+  "description": "Drop-in engineering playbook for Claude Code: branching, commits, PRs, conventions, architecture guides, templates and checklists, with skills that load the right one for the task",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tansuasici/claude-playbook-kit.git"
+  },
+  "homepage": "https://claudeplaybookkit.tansuasici.com",
+  "keywords": [
+    "claude-code",
+    "claude",
+    "playbook",
+    "engineering-playbook",
+    "conventions",
+    "code-review",
+    "checklists",
+    "agent-config"
+  ],
+  "bin": {
+    "claude-playbook-kit": "bin/claude-playbook-kit.js",
+    "cpk": "bin/claude-playbook-kit.js"
+  },
+  "files": [
+    "bin/",
+    "process/",
+    "conventions/",
+    "architecture/",
+    "templates/",
+    "checklists/",
+    "rules/",
+    ".claude/skills/",
+    ".claude-plugin/",
+    "README.md",
+    "CHANGELOG.md",
+    "install.sh",
+    "uninstall.sh",
+    "VERSION",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
