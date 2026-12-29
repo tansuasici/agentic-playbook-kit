@@ -4,6 +4,13 @@ All notable changes to this playbook will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.4.0](https://github.com/tansuasici/agentic-playbook-kit/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* record the version of a --skills-only install ([#19](https://github.com/tansuasici/agentic-playbook-kit/issues/19)) ([9d7e2af](https://github.com/tansuasici/agentic-playbook-kit/commit/9d7e2af4722d8a833ff3f8d8de519dab1db247c3))
+
 ## [1.3.0](https://github.com/tansuasici/agentic-playbook-kit/compare/v1.2.0...v1.3.0) (2026-12-29)
 
 The first version on npm. The `npx` command in the 1.2.0 notes never worked, because 1.2.0 wasn't published there.
