@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "playbook-kit",
+  "description": "Engineering playbook for Claude Code: skills that load the right process, convention, architecture or checklist doc for the task.",
+  "version": "1.1.1",
+  "author": {
+    "name": "tansuasici",
+    "url": "https://github.com/tansuasici"
+  },
+  "repository": "https://github.com/tansuasici/claude-playbook-kit",
+  "homepage": "https://claudeplaybookkit.tansuasici.com",
+  "license": "MIT",
+  "skills": [
+    "./.claude/skills/"
+  ]
+}

@@ -21,6 +21,7 @@ Part of the Claude kit family ([Code](https://github.com/tansuasici/claude-code-
 
 ## Table of Contents
 
+- [Install](#install)
 - [How to Use](#how-to-use)
 - [Structure](#structure)
 - [Quick Reference](#quick-reference)
@@ -28,11 +29,74 @@ Part of the Claude kit family ([Code](https://github.com/tansuasici/claude-code-
 - [Contributing](#contributing)
 - [License](#license)
 
+## Install
+
+From your project folder:
+
+```bash
+npx @tansuasici/claude-playbook-kit init
+```
+
+This adds three things and touches nothing else:
+
+- `playbook/`: the docs in this repo (process, conventions, architecture, templates, checklists)
+- `.claude/skills/playbook-*/`: four skills that tell Claude which doc to read for the task
+- `.claude/rules/playbook.md`: a short pointer Claude Code loads every session
+
+Your `CLAUDE.md` is never changed, and files you already have are kept. Edit the files in `playbook/` to match your team: upgrades and uninstall leave edited files alone.
+
+### From a clone
+
+```bash
+git clone https://github.com/tansuasici/claude-playbook-kit ~/claude-playbook-kit
+bash ~/claude-playbook-kit/install.sh "$PWD"
+```
+
+### As a Claude Code plugin
+
+Inside Claude Code:
+
+```text
+/plugin marketplace add tansuasici/claude-plugins
+/plugin install playbook-kit@tansuasici
+```
+
+The plugin brings the four skills and the docs they read, and adds nothing to your repo. Claude loads a skill when the task matches it. To have the pointer in every session, or your own edited copy of the docs, use npx or the clone. If a project has a `playbook/` folder, the plugin's skills read that copy first.
+
+### Skills
+
+| Skill | Loads the docs for |
+|-------|--------------------|
+| `playbook-process` | Issues, branches, commits, PRs, reviews, CI/CD, dependencies, incidents |
+| `playbook-conventions` | Naming, APIs, errors, tests, logging and the stack guides |
+| `playbook-architecture` | ADRs, database, security, multi-tenancy |
+| `playbook-checklists` | New project, onboarding, pre-merge, release, security audit |
+
+Run one yourself with `/playbook-process`, or `/playbook-kit:playbook-process` from the plugin.
+
+### Options
+
+| Command | Description |
+|---------|-------------|
+| `init --upgrade` | Update the files you haven't edited |
+| `init --force` | Replace every kit file, including ones you edited |
+| `init --gitignore` | Keep the kit out of your repo |
+| `init --dry-run` | Print what would happen; change nothing |
+| `uninstall` | Ask first, then remove what the kit installed; edited files stay |
+| `uninstall --keep-project` | Remove the skills and the pointer; keep all of `playbook/` |
+| `skills` | List the skills |
+
+Requirements: bash (Node 18+ for npx).
+
+### Next to another Claude kit
+
+The other kits in the family each own `CLAUDE.md` and a set of hooks, so only one of them fits in a folder. This kit uses neither, so it installs next to any of them.
+
 ## How to Use
 
 ### For Claude Code / AI Assistants
 
-Add this to your project's `CLAUDE.md`:
+After an install there is nothing to set up. To follow the playbook without installing it, add this to your project's `CLAUDE.md`:
 
 ```markdown
 ## Development Process
@@ -103,6 +167,12 @@ claude-playbook-kit/
     ISSUE_TEMPLATE/            Native issue templates (bug, feature)
     PULL_REQUEST_TEMPLATE.md   Native PR template
     workflows/lint.yml         Markdown lint + broken link check
+  .claude/skills/              Skills that load the right doc for the task
+  .claude-plugin/              Claude Code plugin manifest
+  rules/playbook.md            The pointer npx installs as .claude/rules/playbook.md
+  bin/                         npx entry point
+  install.sh                   Copies the kit into a project
+  uninstall.sh                 Removes it again
   labels.yml                   Standard GitHub label set
   CONTRIBUTING.md              How to contribute
   CODE_OF_CONDUCT.md           Community standards

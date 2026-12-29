@@ -49,6 +49,10 @@ Every guide follows this pattern:
 What NOT to do, with examples.
 ```
 
+### Skills
+
+Claude finds a guide through the skills in `.claude/skills/playbook-*/SKILL.md`. When you add, rename or remove a guide, update its row there. `scripts/validate.sh` fails if a guide isn't listed.
+
 ### Writing Style
 
 - **Be direct** — lead with the rule, then explain why
@@ -73,7 +77,7 @@ What NOT to do, with examples.
 
 ## Review Process
 
-CI doesn't run on pull requests, so run `scripts/lint.sh` (markdownlint + lychee) before you open one. Maintainers run the checks on a PR branch with `gh workflow run lint.yml --ref <branch>`.
+CI doesn't run on pull requests, so run `scripts/validate.sh` (plugin, skills, installer) and `scripts/lint.sh` (markdownlint + lychee) before you open one. Maintainers run the checks on a PR branch with `gh workflow run lint.yml --ref <branch>`.
 
 1. All PRs require at least one review
 2. Reviewers check for accuracy, clarity, and consistency with existing guides
