@@ -3,11 +3,6 @@
 #
 # Usage with gh CLI:
 #   gh label create "<name>" --color "<color>" --description "<description>" --repo <org>/<repo>
-#
-# Or use a tool like github-label-sync:
-#   npx github-label-sync --allow-added-labels --dry-run --labels labels.yml <org>/<repo>
-# Check the output, then run it again without --dry-run. Without
-# --allow-added-labels it deletes every label that isn't in this file.
 
 # === Type Labels ===
 - name: bug
