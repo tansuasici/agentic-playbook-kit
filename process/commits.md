@@ -89,4 +89,4 @@ feat: kullanici kayit eklendi
 - Commit when you have a logical unit of work complete
 - Don't commit broken code to shared branches
 - It's fine to have many small commits on a feature branch — they tell the story
-- Squash only if the PR has truly noisy WIP commits
+- The PR is squashed into one commit on `main` when it merges (see [Merge Strategy](pull-requests.md#merge-strategy)), so there's no need to tidy them up first

@@ -6,7 +6,7 @@
 |-------------|---------|-------------|-------------|
 | **Local** | Development | Developer machine | Individual developer |
 | **Staging** | Pre-production testing | `main` branch (auto) | Team, QA |
-| **Production** | Live users | Version tags (manual trigger) | Everyone |
+| **Production** | Live users | Version tags (`v*`), pushed by a person | Everyone |
 
 ### Optional Environments
 

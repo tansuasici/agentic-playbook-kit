@@ -71,7 +71,7 @@ Even without a team, review your own PR before merging:
 
 ### Approve → Merge
 
-Straightforward. Merge using the project's merge strategy (see below).
+Squash and merge (see [Merge Strategy](#merge-strategy)).
 
 ### Comment / Request Changes → Fix and Re-push
 
@@ -122,15 +122,24 @@ When the PR is declined, the approach itself is wrong — not just the details.
 
 ## Merge Strategy
 
-- **Squash and merge** for feature branches (clean main history)
-- **Merge commit** for large PRs where individual commits tell a story
-- **Never rebase and merge** on shared branches (rewrites history)
+**Squash and merge, always.** Each PR becomes one commit on `main`, which is easy to read and easy to revert. If a PR is too large to be one commit, split the PR.
 
 After merge:
 
 - Delete the feature branch (remote and local)
 - Verify the issue was auto-closed
 - Check that the board status updated
+
+## What an AI Agent Asks First
+
+An agent may create branches, commit, push its own branch and open PRs. It asks a person, and waits for a yes, before it:
+
+1. Merges a PR
+2. Pushes a tag or publishes a release
+3. Deploys or rolls back
+4. Deletes a remote branch
+
+A yes covers that one action, not the next one. An agent never pushes to `main`.
 
 ## Draft PRs
 

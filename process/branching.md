@@ -52,14 +52,19 @@
 5. Do the work, commit often
 6. Push:                 git push -u origin feat/my-feature
 7. Open PR referencing the issue
-8. CI passes → merge
-9. Delete branch:        git branch -d feat/my-feature
+8. CI passes and the PR is approved → squash and merge
+9. Delete branch:        git checkout main && git pull
+                         git branch -D feat/my-feature
                          git push origin --delete feat/my-feature
 ```
 
-## When You Don't Need a Branch
+`-D` is needed because Git doesn't see a squashed branch as merged. Check that the PR is merged first.
 
-- Truly trivial changes (typo in README, comment fix) can still use a branch, but if the change is < 3 lines and the project is solo, a direct push with a proper commit message is acceptable. **This is the exception, not the rule.**
+An AI agent asks before steps 8 and 9's remote delete. See [What an AI agent asks first](pull-requests.md#what-an-ai-agent-asks-first).
+
+## Small Changes
+
+A one-line typo fix goes through a branch and a PR too, solo projects included. The PR can be one sentence long.
 
 ## Develop Branch?
 

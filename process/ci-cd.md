@@ -78,7 +78,7 @@ concurrency:
 
 ### Production
 
-- Deploy on version tags (`v*`)
+- Deploy on version tags (`v*`): pushing the tag is the decision to go live
 - Same image that passed staging
 - Rollback plan documented
 
