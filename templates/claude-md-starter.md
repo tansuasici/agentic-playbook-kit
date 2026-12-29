@@ -13,7 +13,7 @@ Copy this to the root of a new project and customize.
 
 ## Development Process
 
-Follow the playbook at https://github.com/tansuasici/claude-playbook-kit
+Follow the playbook at https://github.com/tansuasici/agentic-playbook-kit
 Before starting a task, read the files under `process/` and `conventions/` that match it, not all of them.
 
 ---
@@ -79,7 +79,7 @@ cd <project>
 
 ## Code Conventions
 
-Follow `conventions/` in the claude-playbook-kit. Project-specific overrides:
+Follow `conventions/` in the agentic-playbook-kit. Project-specific overrides:
 
 - <!-- Any project-specific rules that override or extend the playbook -->
 

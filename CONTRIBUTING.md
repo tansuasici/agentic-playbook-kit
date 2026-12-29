@@ -1,4 +1,4 @@
-# Contributing to Claude Playbook Kit
+# Contributing to Agentic Playbook Kit
 
 First off, thanks for taking the time to contribute! This playbook is meant to be a living document — improvements, corrections, and new guides are always welcome.
 
@@ -86,7 +86,7 @@ CI doesn't run on pull requests, so run `scripts/validate.sh` (plugin, skills, i
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant Code of Conduct](https://github.com/tansuasici/claude-playbook-kit/blob/main/CODE_OF_CONDUCT.md). By participating, you agree to uphold this code.
+This project follows the [Contributor Covenant Code of Conduct](https://github.com/tansuasici/agentic-playbook-kit/blob/main/CODE_OF_CONDUCT.md). By participating, you agree to uphold this code.
 
 ## Questions?
 

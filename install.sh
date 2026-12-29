@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — Claude Playbook Kit installer
+# install.sh — Agentic Playbook Kit installer
 #
 # Copies the playbook into a project. Run from inside a kit checkout:
 #
@@ -48,7 +48,7 @@ TARGET="$(cd "$TARGET" && pwd)"
 if [ "$SRC" = "$TARGET" ]; then
   echo "install: refusing to install the kit into itself ($SRC)." >&2
   echo "Run this from your project, pointing at a kit checkout:" >&2
-  echo "  bash /path/to/claude-playbook-kit/install.sh \"\$PWD\"" >&2
+  echo "  bash /path/to/agentic-playbook-kit/install.sh \"\$PWD\"" >&2
   exit 2
 fi
 
@@ -151,7 +151,7 @@ put_skills() { # put_skills TARGET_SKILLS_DIR
 }
 
 say ""
-say "Claude Playbook Kit → $TARGET"
+say "Agentic Playbook Kit → $TARGET"
 say "  source: $SRC"
 [ "$DRYRUN" = "1" ] && say "  (dry run — no changes)"
 say ""

@@ -1,13 +1,13 @@
 {
-  "name": "@tansuasici/claude-playbook-kit",
+  "name": "@tansuasici/agentic-playbook-kit",
   "version": "1.2.0",
   "description": "Drop-in engineering playbook for Claude Code: branching, commits, PRs, conventions, architecture guides, templates and checklists, with skills that load the right one for the task",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tansuasici/claude-playbook-kit.git"
+    "url": "git+https://github.com/tansuasici/agentic-playbook-kit.git"
   },
-  "homepage": "https://claudeplaybookkit.tansuasici.com",
+  "homepage": "https://agenticplaybookkit.tansuasici.com",
   "keywords": [
     "claude-code",
     "claude",
@@ -19,8 +19,8 @@
     "agent-config"
   ],
   "bin": {
-    "claude-playbook-kit": "bin/claude-playbook-kit.js",
-    "cpk": "bin/claude-playbook-kit.js"
+    "agentic-playbook-kit": "bin/agentic-playbook-kit.js",
+    "cpk": "bin/agentic-playbook-kit.js"
   },
   "files": [
     "bin/",
