@@ -57,7 +57,7 @@ bash ~/agentic-playbook-kit/install.sh "$PWD"
 Inside Claude Code:
 
 ```text
-/plugin marketplace add tansuasici/claude-plugins
+/plugin marketplace add tansuasici/agentic-plugins
 /plugin install playbook-kit@tansuasici
 ```
 
