@@ -42,11 +42,11 @@ git push origin v1.2.0
 # Create GitHub release
 gh release create v1.2.0 --title "v1.2.0" --notes "$(cat <<'EOF'
 ## What's New
-- feat: Added course enrollment capacity (#42)
-- feat: Added analytics dashboard (#45)
+- feat: add course enrollment capacity (#42)
+- feat: add analytics dashboard (#45)
 
 ## Bug Fixes
-- fix: Login redirect with query params (#48)
+- fix: keep query params on login redirect (#48)
 
 ## Breaking Changes
 - None

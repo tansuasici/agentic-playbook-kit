@@ -9,8 +9,10 @@
 ### Title
 
 - Keep under 70 characters
-- Use imperative mood: "Add user auth" not "Added user auth"
-- Prefix with type if helpful: `feat: Add user auth`, `fix: Resolve login loop`
+- Write it like a commit message: a type, then a lowercase description. `feat: add user auth`, `fix: resolve login loop`
+- Use imperative mood: "add user auth" not "added user auth"
+
+The squash merge turns the title into the commit message on `main`, so the [commit rules](commits.md#rules) apply to it.
 
 ### Body Structure
 

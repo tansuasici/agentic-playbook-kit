@@ -27,7 +27,7 @@
 | Branch | type/kebab-case | `feat/user-authentication` |
 | Commit | type: lowercase description | `feat: add user login` |
 | Tag | semver | `v1.0.0` |
-| PR title | imperative, < 70 chars | `Add course enrollment capacity` |
+| PR title | type: lowercase description, < 70 chars | `feat: add course enrollment capacity` |
 
 ## Project Structure
 
