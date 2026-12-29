@@ -10,16 +10,21 @@ Always use multi-stage builds to keep images small:
 # Stage 1: Build
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY *.sln .
-COPY src/**/*.csproj ./
-RUN dotnet restore
+# Each project file goes to its own folder, or restore can't find the references.
+# Also copy global.json, Directory.*.props and nuget.config if you have them.
+COPY src/Domain/Domain.csproj src/Domain/
+COPY src/Application/Application.csproj src/Application/
+COPY src/Infrastructure/Infrastructure.csproj src/Infrastructure/
+COPY src/Api/Api.csproj src/Api/
+RUN dotnet restore src/Api/Api.csproj
 COPY . .
-RUN dotnet publish -c Release -o /app/publish
+RUN dotnet publish src/Api/Api.csproj -c Release --no-restore -o /app/publish
 
 # Stage 2: Runtime
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/publish .
+USER $APP_UID
 EXPOSE 8080
 ENTRYPOINT ["dotnet", "Api.dll"]
 ```
@@ -28,7 +33,7 @@ ENTRYPOINT ["dotnet", "Api.dll"]
 
 1. **Pin base image versions** — `node:22-alpine`, not `node:latest`
 2. **Use alpine variants** when possible — smaller image, smaller attack surface
-3. **Don't run as root** — Add a non-root user:
+3. **Don't run as root** — .NET images come with a non-root user (`USER $APP_UID`). For others, add one:
 
    ```dockerfile
    RUN adduser --disabled-password --gecos "" appuser
@@ -127,11 +132,11 @@ ghcr.io/<org>/<service>:<tag>
 ```text
 .git
 .github
-node_modules
-bin
-obj
-.env
-.env.*
+**/node_modules
+**/bin
+**/obj
+**/.env
+**/.env.*
 *.md
 tests
 **/*.test.*

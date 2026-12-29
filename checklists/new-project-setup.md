@@ -12,7 +12,7 @@ Run through this when starting any new project.
 
 ## GitHub Configuration
 
-- [ ] Create GitHub Project board (Kanban: To Do → In Progress → Testing → Done)
+- [ ] Set up the project's task tracker. If it hasn't chosen one, create a GitHub Projects board (see [board-workflow.md](../process/board-workflow.md))
 - [ ] Add labels to repo (see [labels.yml](https://github.com/tansuasici/claude-playbook-kit/blob/main/labels.yml)):
 
   ```bash

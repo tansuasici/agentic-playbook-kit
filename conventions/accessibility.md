@@ -151,7 +151,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 
 ## Color and Contrast
 
-- **Minimum contrast ratio**: 4.5:1 for normal text, 3:1 for large text (18px+ bold)
+- **Minimum contrast ratio**: 4.5:1 for normal text, 3:1 for large text (at least 18pt, about 24px, or 14pt bold, about 18.7px)
 - **Don't rely on color alone** to convey information — add icons, text, or patterns
 - Support `prefers-color-scheme` and `prefers-reduced-motion`
 

@@ -6,7 +6,7 @@
 |-------------|---------|-------------|-------------|
 | **Local** | Development | Developer machine | Individual developer |
 | **Staging** | Pre-production testing | `main` branch (auto) | Team, QA |
-| **Production** | Live users | Version tags (manual trigger) | Everyone |
+| **Production** | Live users | Version tags (`v*`), pushed by a person | Everyone |
 
 ### Optional Environments
 
@@ -40,7 +40,8 @@ DATABASE_URL=postgresql://user:password@localhost:5432/mydb
 REDIS_URL=redis://localhost:6379
 
 # Auth
-JWT_SECRET=your-secret-here
+# At least 32 characters. Generate one: openssl rand -hex 32
+JWT_SECRET=replace-me-with-openssl-rand-hex-32-output
 JWT_EXPIRY_MINUTES=15
 
 # External Services
@@ -67,16 +68,25 @@ LOG_LEVEL=Information
 
 ### Accessing Config
 
+Next.js, Docker Compose and pydantic-settings read `.env` themselves. Plain Node needs `node --env-file=.env`. .NET doesn't read `.env`: pass the values in as environment variables, for example with `env_file` in Docker Compose.
+
 ```csharp
 // .NET — Use Options pattern, never read env vars directly in services
 public class JwtSettings
 {
-    public string Secret { get; set; }
-    public int ExpiryMinutes { get; set; }
+    // The names in .env.example. Without the attribute, .NET looks for "Secret".
+    [ConfigurationKeyName("JWT_SECRET"), Required, MinLength(32)]
+    public string Secret { get; set; } = "";
+
+    [ConfigurationKeyName("JWT_EXPIRY_MINUTES")]
+    public int ExpiryMinutes { get; set; } = 15;
 }
 
-// Registration
-builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+// Registration: a missing or short secret stops the app at startup
+builder.Services.AddOptions<JwtSettings>()
+    .Bind(builder.Configuration)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 ```
 
 ```typescript
@@ -86,7 +96,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   DATABASE_URL: z.string().url(),
   JWT_SECRET: z.string().min(32),
-  NODE_ENV: z.enum(['development', 'test', 'production']),
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
 });
 
 export const env = envSchema.parse(process.env);
@@ -94,15 +104,15 @@ export const env = envSchema.parse(process.env);
 
 ```python
 # Python — Use pydantic-settings
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
+    # extra="ignore": .env also holds variables this class doesn't declare
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
     database_url: str
     jwt_secret: str
     log_level: str = "INFO"
-
-    class Config:
-        env_file = ".env"
 
 settings = Settings()
 ```

@@ -13,7 +13,7 @@ Read the playbook file that covers how this piece of work should flow, then foll
 | Move work across the board | `process/board-workflow.md` |
 | Create or name a branch | `process/branching.md` |
 | Write a commit message | `process/commits.md` |
-| Open a PR | `process/pull-requests.md`, then `templates/pull-request.md` |
+| Open or merge a PR | `process/pull-requests.md`, then `templates/pull-request.md` |
 | Review code | `process/code-review.md` |
 | Set up or change CI/CD | `process/ci-cd.md` |
 | Add, update or remove a dependency | `process/dependency-management.md` |

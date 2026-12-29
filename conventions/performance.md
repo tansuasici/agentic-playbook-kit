@@ -106,7 +106,7 @@ var courseSummaries = await _context.Courses
 // .NET — IDistributedCache with Redis
 public async Task<CourseDto?> GetCourseAsync(Guid courseId)
 {
-    var cacheKey = $"course:{courseId}";
+    var cacheKey = CourseKey(courseId);
     var cached = await _cache.GetStringAsync(cacheKey);
 
     if (cached != null)
@@ -126,8 +126,11 @@ public async Task<CourseDto?> GetCourseAsync(Guid courseId)
 public async Task UpdateCourseAsync(Guid courseId, UpdateCourseRequest request)
 {
     await _repository.UpdateAsync(courseId, request);
-    await _cache.RemoveAsync($"course:{courseId}");
+    await _cache.RemoveAsync(CourseKey(courseId));
 }
+
+// The tenant is part of the key: a cache hit never reaches the tenant filter
+private string CourseKey(Guid courseId) => $"tenant:{_currentTenant.Id}:course:{courseId}";
 ```
 
 ```typescript
@@ -142,16 +145,21 @@ async function cached<T>(key: string, ttlSeconds: number, fn: () => Promise<T>):
 }
 
 // Usage
-const course = await cached(`course:${id}`, 300, () => db.course.findUnique({ where: { id } }));
+const course = await cached(`tenant:${tenantId}:course:${id}`, 300, () =>
+  db.course.findFirst({ where: { id, tenantId } }),
+);
 ```
 
 ### Cache Key Convention
 
 ```text
-<entity>:<id>                    → course:abc-123
-<entity>:list:<tenant>:<hash>    → course:list:tenant-1:page1-size20
-<entity>:count:<tenant>          → course:count:tenant-1
+tenant:<tenant>:<entity>:<id>           → tenant:acme:course:abc-123
+tenant:<tenant>:<entity>:list:<hash>    → tenant:acme:course:list:page1-size20
+tenant:<tenant>:<entity>:count          → tenant:acme:course:count
+global:<entity>:<id>                    → global:country:tr
 ```
+
+Everything a tenant owns starts with `tenant:<tenant>:`. Use `global:` only for data that is the same for every tenant. An app without tenants drops the prefix.
 
 ## Frontend Performance
 
