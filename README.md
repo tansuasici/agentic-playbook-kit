@@ -84,13 +84,13 @@ For agents that read `.agents/skills/` instead of `.claude/`:
 npx @tansuasici/agentic-playbook-kit init --skills-only
 ```
 
-This writes `playbook/` and `.agents/skills/playbook-*/`, and nothing else: not `.claude/`, `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. The skills are the same four, with every path under `playbook/`. If a skill folder of the same name already exists and isn't this kit's, the installer leaves it alone and warns you.
+This writes `playbook/`, `.agents/skills/playbook-*/` and `.agents/kits/playbook-kit/VERSION` (the installed version number), and nothing else: not `.claude/`, `AGENTS.md`, `CLAUDE.md` or `GEMINI.md`. The skills are the same four, with every path under `playbook/`. If a skill folder of the same name already exists and isn't this kit's, the installer leaves it alone and warns you.
 
 ### Options
 
 | Command | Description |
 |---------|-------------|
-| `init --skills-only` | Install `playbook/` and `.agents/skills/` only; works with the flags below |
+| `init --skills-only` | Install `playbook/` and `.agents/` only; works with the flags below |
 | `init --upgrade` | Update the files you haven't edited, in whichever set you installed |
 | `init --force` | Replace every kit file, including ones you edited |
 | `init --gitignore` | Keep the kit out of your repo |

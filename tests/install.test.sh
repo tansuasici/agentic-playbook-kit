@@ -56,7 +56,7 @@ check "--gitignore adds each line once" same "$(grep -cx 'playbook/' "$P/.gitign
 
 # Upgrade from an older kit
 K="$TMP/oldkit"; mkdir "$K"
-(cd "$KIT" && tar cf - install.sh process conventions architecture templates checklists rules .claude/skills) | (cd "$K" && tar xf -)
+(cd "$KIT" && tar cf - install.sh process conventions architecture templates checklists rules VERSION .claude/skills) | (cd "$K" && tar xf -)
 echo "old text" > "$K/process/branching.md"
 echo "old text" > "$K/process/issues.md"
 echo "gone later" > "$K/process/retired.md"
@@ -111,7 +111,7 @@ for f in AGENTS.md CLAUDE.md GEMINI.md .claude/settings.json .agents/skills/thei
   echo "mine: $f" > "$G/$f"
 done
 orig="$(tree "$G")"
-own() { tree "$G" | grep -vE ' \./playbook/| \./\.agents/skills/playbook-(architecture|checklists|conventions)/'; }
+own() { tree "$G" | grep -vE ' \./playbook/| \./\.agents/kits/playbook-kit/VERSION$| \./\.agents/skills/playbook-(architecture|checklists|conventions)/'; }
 run install.sh "$G" --skills-only
 check "skills-only: warns about a name clash" grep -q 'WARNING: name clash.*playbook-process' "$TMP/out"
 check "skills-only: AGENTS.md and the rest are untouched" same "$orig" "$(own)"
@@ -130,6 +130,52 @@ echo "team edit" >> "$W/.agents/skills/playbook-checklists/SKILL.md"
 run install.sh "$W" --skills-only --upgrade
 check "skills-only: --upgrade updates unedited skills" cmp "$V/.agents/skills/playbook-process/SKILL.md" "$W/.agents/skills/playbook-process/SKILL.md"
 check "skills-only: --upgrade keeps edited skills" grep -qx "team edit" "$W/.agents/skills/playbook-checklists/SKILL.md"
+
+# The version file of a --skills-only install
+NUM="$(node -p 'require(process.argv[1]).version' "$KIT/package.json")"
+VER=".agents/kits/playbook-kit/VERSION"
+echo "0.9.0 # x-release-please-version" > "$K/VERSION"
+N="$TMP/version"; mkdir "$N"
+bash "$K/install.sh" "$N" --skills-only >/dev/null
+check "version: a fresh install writes the number only" same "$(od -c < "$N/$VER")" "$(echo 0.9.0 | od -c)"
+check "version: the manifest lists it" grep -q " $VER\$" "$N/playbook/.kit-manifest"
+old_skill="$(cksum < "$N/.agents/skills/playbook-process/SKILL.md")"
+run install.sh "$N" --skills-only
+check "version: a plain re-run from a newer kit keeps the number" grep -qx 0.9.0 "$N/$VER"
+check "version: and the old skills it belongs to" same "$old_skill" "$(cksum < "$N/.agents/skills/playbook-process/SKILL.md")"
+check "version: and still lists it" grep -q " $VER\$" "$N/playbook/.kit-manifest"
+run install.sh "$N"
+check "version: installing .claude/ too keeps the number" grep -qx 0.9.0 "$N/$VER"
+run install.sh "$N" --upgrade --dry-run
+check "version: a dry run changes nothing" grep -qx 0.9.0 "$N/$VER"
+run install.sh "$N" --upgrade
+check "version: --upgrade writes the new number" grep -qxF "$NUM" "$N/$VER"
+run uninstall.sh "$N" --skills-only --force
+check "version: uninstall --skills-only removes it and its folders" not test -e "$N/.agents"
+run uninstall.sh "$N" --force
+check "version: nothing is left after a full uninstall" same "$(ls -A "$N")" ""
+
+mkdir -p "$N/.agents/kits/other-kit"; echo theirs > "$N/.agents/kits/other-kit/VERSION"; orig="$(tree "$N")"
+bash "$K/install.sh" "$N" --skills-only >/dev/null
+rm "$N/$VER"; grep -v " $VER\$" "$N/playbook/.kit-manifest" > "$TMP/m"; cp "$TMP/m" "$N/playbook/.kit-manifest"
+run install.sh "$N" --skills-only
+check "version: a plain re-run doesn't guess a missing number" not test -e "$N/$VER"
+run install.sh "$N" --upgrade
+check "version: --upgrade adds a missing one" grep -qxF "$NUM" "$N/$VER"
+run install.sh "$N" --skills-only --gitignore
+check "version: --gitignore covers it" grep -qxF ".agents/kits/playbook-kit/" "$N/.gitignore"
+rm "$N/.gitignore"
+run uninstall.sh "$N" --force
+check "version: uninstall leaves another kit's folder alone" same "$orig" "$(tree "$N")"
+
+C="$TMP/claude-only"; mkdir "$C"; run install.sh "$C"
+check "version: a .claude/ install doesn't get the file" not test -e "$C/.agents"
+
+# The package npm would publish
+mkdir "$TMP/npm" "$TMP/from-npm"
+(cd "$TMP/npm" && npm pack --silent --ignore-scripts "$KIT" >/dev/null && tar xzf ./*.tgz)
+(cd "$TMP/from-npm" && node "$TMP/npm/package/bin/agentic-playbook-kit.js" init --skills-only >/dev/null)
+check "npm package: --skills-only writes the version" grep -qxF "$NUM" "$TMP/from-npm/$VER"
 
 B="$TMP/both"; mkdir "$B"
 run install.sh "$B"; claude_before="$(tree "$B/.claude")"

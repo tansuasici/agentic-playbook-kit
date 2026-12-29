@@ -12,7 +12,8 @@
 #
 # Flags:
 #   --skills-only For agents that read .agents/skills/: write playbook/ and
-#                 .agents/skills/playbook-*/ only, nothing under .claude/
+#                 .agents/ (the skills, and the kit's version) only, nothing
+#                 under .claude/
 #   --upgrade     Update files you haven't edited since they were installed
 #   --gitignore   Add the kit's files to the target's .gitignore (keep the kit local)
 #   --dry-run     Print what would happen; change nothing
@@ -32,7 +33,7 @@ while [ $# -gt 0 ]; do
     --gitignore) GITIGNORE=1; shift ;;
     --dry-run) DRYRUN=1; shift ;;
     --force) FORCE=1; shift ;;
-    -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "Unknown flag: $1" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -71,7 +72,7 @@ fi
 
 folders=( playbook )
 [ "$CLAUDE_SET" = "0" ] || folders+=( .claude .claude/skills .claude/rules )
-[ "$AGENTS_SET" = "0" ] || folders+=( .agents .agents/skills )
+[ "$AGENTS_SET" = "0" ] || folders+=( .agents .agents/skills .agents/kits .agents/kits/playbook-kit )
 for d in "${folders[@]}"; do
   if [ -e "$TARGET/$d" ] && [ ! -d "$TARGET/$d" ]; then
     echo "install: $TARGET/$d is a file, and the kit needs a folder there. Nothing was changed." >&2
@@ -99,6 +100,7 @@ recorded() { # recorded REL → the checksum in the manifest, or nothing
 }
 record() { printf '%s %s\n' "$1" "$2" >> "$NEW_MANIFEST"; }
 
+VERSION_REL=".agents/kits/playbook-kit/VERSION"
 KEPT=0; CLASHES=0
 put() { # put SRC_FILE TARGET_REL
   local from="$1" rel="$2" to="$TARGET/$2" was now why
@@ -165,7 +167,15 @@ if [ "$CLAUDE_SET" = "1" ]; then
   put_skills ".claude/skills"
   put "$SRC/rules/playbook.md" ".claude/rules/playbook.md"
 fi
-[ "$AGENTS_SET" = "0" ] || put_skills ".agents/skills"
+if [ "$AGENTS_SET" = "1" ]; then
+  put_skills ".agents/skills"
+  # The version of the skills above, the number only. A plain re-run keeps older
+  # skills, so it keeps their number, and adds none to an install without one.
+  if [ -e "$TARGET/$VERSION_REL" ] || [ "$UPGRADE$FORCE" != "00" ] || ! installed ".agents/skills/"; then
+    sed 's/[[:space:]]*#.*//' "$SRC/VERSION" > "$RENDERED"
+    put "$RENDERED" "$VERSION_REL"
+  fi
+fi
 
 # The rest of the old manifest: files this run didn't handle stay listed, and
 # --upgrade removes the ones the kit no longer ships.
@@ -176,6 +186,7 @@ if [ -f "$MANIFEST" ]; then
       playbook/*) from="${rel#playbook/}" ;;
       .claude/skills/playbook-*) from="$rel" ;;
       .agents/skills/playbook-*) from=".claude/${rel#.agents/}" ;;
+      "$VERSION_REL") from="VERSION" ;;
       .claude/rules/playbook.md) from="rules/playbook.md" ;;
       *) continue ;;
     esac
@@ -199,7 +210,7 @@ if [ "$GITIGNORE" = "1" ]; then
   if [ -s "$GI" ] && [ -n "$(tail -c 1 "$GI")" ]; then echo >> "$GI"; fi
   lines=( "playbook/" )
   [ "$CLAUDE_SET" = "0" ] || lines+=( ".claude/skills/playbook-*/" ".claude/rules/playbook.md" )
-  [ "$AGENTS_SET" = "0" ] || lines+=( ".agents/skills/playbook-*/" )
+  [ "$AGENTS_SET" = "0" ] || lines+=( ".agents/skills/playbook-*/" ".agents/kits/playbook-kit/" )
   for line in "${lines[@]}"; do
     grep -qxF "$line" "$GI" 2>/dev/null || echo "$line" >> "$GI"
   done

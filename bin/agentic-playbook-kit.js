@@ -89,7 +89,7 @@ switch (cmd) {
 
 Usage:
   cpk init [--upgrade|--gitignore|--dry-run|--force]   Install the kit into the current dir
-  cpk init --skills-only [flags]                       Only playbook/ and .agents/skills/, nothing in .claude/
+  cpk init --skills-only [flags]                       Only playbook/ and .agents/, nothing in .claude/
   cpk uninstall [--dry-run|--keep-project|--force]     Remove the kit's files from the current dir
   cpk uninstall --skills-only [flags]                  Remove only a --skills-only install
   cpk skills                                            List available /skills
