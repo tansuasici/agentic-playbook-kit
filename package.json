@@ -1,6 +1,6 @@
 {
   "name": "@tansuasici/agentic-playbook-kit",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Drop-in engineering playbook for Claude Code: branching, commits, PRs, conventions, architecture guides, templates and checklists, with skills that load the right one for the task",
   "license": "MIT",
   "repository": {
