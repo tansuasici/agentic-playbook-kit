@@ -140,6 +140,26 @@ run install.sh "$B" --upgrade
 check "both: --upgrade covers both sets" same "$before" "$(tree "$B")"
 run uninstall.sh "$B" --force
 check "both: uninstall removes both sets" same "$(ls -A "$B")" ""
+# uninstall --skills-only
+X="$TMP/un-agents"; mkdir "$X"; echo mine > "$X/AGENTS.md"; orig="$(tree "$X")"
+run install.sh "$X" --skills-only; before="$(tree "$X")"
+run uninstall.sh "$X" --skills-only --dry-run
+check "uninstall --skills-only: dry run removes nothing" same "$before" "$(tree "$X")"
+run uninstall.sh "$X" --skills-only --force
+check "uninstall --skills-only: restores the project exactly" same "$orig" "$(tree "$X")"
+Y="$TMP/un-claude"; mkdir "$Y"
+run install.sh "$Y"; before="$(tree "$Y")"
+run uninstall.sh "$Y" --skills-only --force
+check "uninstall --skills-only: changes nothing in a .claude/ install" same "$before" "$(tree "$Y")"
+run install.sh "$Y" --skills-only
+run uninstall.sh "$Y" --skills-only --force
+check "uninstall --skills-only: with both, leaves the .claude/ install as it was" same "$before" "$(tree "$Y")"
+run install.sh "$Y" --skills-only
+echo "team edit" >> "$Y/.agents/skills/playbook-process/SKILL.md"
+run uninstall.sh "$Y" --skills-only --force
+check "uninstall --skills-only: keeps an edited skill" grep -qx "team edit" "$Y/.agents/skills/playbook-process/SKILL.md"
+check "uninstall --skills-only: and still lists it" grep -q "\.agents/skills/playbook-process" "$Y/playbook/.kit-manifest"
+
 L="$TMP/link"; mkdir -p "$L/.claude/skills" "$L/.agents"; ln -s ../.claude/skills "$L/.agents/skills"
 check "skills-only: refuses when .agents/skills links into .claude/" not bash "$KIT/install.sh" "$L" --skills-only
 check "skills-only: and writes nothing" not test -e "$L/playbook"

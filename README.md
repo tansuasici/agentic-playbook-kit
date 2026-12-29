@@ -94,6 +94,7 @@ This writes `playbook/` and `.agents/skills/playbook-*/`, and nothing else: not 
 | `init --gitignore` | Keep the kit out of your repo |
 | `init --dry-run` | Print what would happen; change nothing |
 | `uninstall` | Ask first, then remove what the kit installed; edited files stay |
+| `uninstall --skills-only` | Remove only a `--skills-only` install; a `.claude/` install and its `playbook/` stay |
 | `uninstall --keep-project` | Remove the skills and the pointer; keep all of `playbook/` |
 | `skills` | List the skills |
 
