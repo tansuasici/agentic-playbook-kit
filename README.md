@@ -4,7 +4,7 @@
 
 <h1 align="center">Agentic Playbook Kit</h1>
 
-<p align="center">A drop-in engineering playbook that makes Claude Code follow your team's standards instead of improvising them — branching, commits, PRs, conventions, architecture guides, templates, and checklists.</p>
+<p align="center">Your team's engineering rules as files an AI coding agent reads before it starts work: branching, commits, PRs, conventions, architecture and checklists.</p>
 
 <p align="center">
   <b><a href="https://agenticplaybookkit.tansuasici.com">Documentation</a></b> ·
@@ -15,7 +15,7 @@
 [![Markdown Lint](https://github.com/tansuasici/agentic-playbook-kit/actions/workflows/lint.yml/badge.svg)](https://github.com/tansuasici/agentic-playbook-kit/actions/workflows/lint.yml)
 [![Version](https://img.shields.io/github/v/release/tansuasici/agentic-playbook-kit?color=green&label=version)](https://github.com/tansuasici/agentic-playbook-kit/releases/latest)
 
-Part of the Agentic kit family ([Code](https://github.com/tansuasici/agentic-code-kit), [Research](https://github.com/tansuasici/agentic-research-kit), [Design](https://github.com/tansuasici/agentic-design-kit), [Marketing](https://github.com/tansuasici/agentic-marketing-kit), [Video](https://github.com/tansuasici/agentic-video-kit)). Agentic Playbook Kit writes down how software gets built — from branching strategy to code conventions — so Claude Code and your teammates follow the same rules.
+Part of the Agentic kit family ([Code](https://github.com/tansuasici/agentic-code-kit), [Research](https://github.com/tansuasici/agentic-research-kit), [Design](https://github.com/tansuasici/agentic-design-kit), [Marketing](https://github.com/tansuasici/agentic-marketing-kit), [Video](https://github.com/tansuasici/agentic-video-kit)). Agentic Playbook Kit writes down how software gets built — from branching strategy to code conventions — so your agent and your teammates follow the same rules.
 
 **Purpose**: Every new project reads this repo first and follows these standards. No reinventing the wheel.
 
@@ -31,6 +31,8 @@ Part of the Agentic kit family ([Code](https://github.com/tansuasici/agentic-cod
 
 ## Install
 
+The default install is for Claude Code. For other agents, add [`--skills-only`](#other-agents).
+
 From your project folder:
 
 ```bash
@@ -40,8 +42,8 @@ npx @tansuasici/agentic-playbook-kit init
 This adds three things and touches nothing else:
 
 - `playbook/`: the docs in this repo (process, conventions, architecture, templates, checklists)
-- `.claude/skills/playbook-*/`: four skills that tell Claude which doc to read for the task
-- `.claude/rules/playbook.md`: a short pointer Claude Code loads every session
+- `.claude/skills/playbook-*/`: four skills that tell your agent which doc to read for the task
+- `.claude/rules/playbook.md`: a short pointer to the playbook, loaded every session
 
 Your `CLAUDE.md` is never changed, and files you already have are kept. Edit the files in `playbook/` to match your team: upgrades and uninstall leave edited files alone.
 
@@ -61,7 +63,7 @@ Inside Claude Code:
 /plugin install playbook-kit@tansuasici
 ```
 
-The plugin brings the four skills and the docs they read, and adds nothing to your repo. Claude loads a skill when the task matches it. To have the pointer in every session, or your own edited copy of the docs, use npx or the clone. If a project has a `playbook/` folder, the plugin's skills read that copy first.
+The plugin brings the four skills and the docs they read, and adds nothing to your repo. Your agent loads a skill when the task matches it. To have the pointer in every session, or your own edited copy of the docs, use npx or the clone. If a project has a `playbook/` folder, the plugin's skills read that copy first.
 
 ### Skills
 
@@ -106,7 +108,7 @@ The other kits in the family each own `CLAUDE.md` and a set of hooks, so only on
 
 ## How to Use
 
-### For Claude Code / AI Assistants
+### For AI coding agents
 
 After an install there is nothing to set up. To follow the playbook without installing it, add this to your project's `CLAUDE.md`:
 

@@ -51,7 +51,7 @@ What NOT to do, with examples.
 
 ### Skills
 
-Claude finds a guide through the skills in `.claude/skills/playbook-*/SKILL.md`. When you add, rename or remove a guide, update its row there. `scripts/validate.sh` fails if a guide isn't listed.
+An agent finds a guide through the skills in `.claude/skills/playbook-*/SKILL.md`. When you add, rename or remove a guide, update its row there. `scripts/validate.sh` fails if a guide isn't listed.
 
 ### Writing Style
 
